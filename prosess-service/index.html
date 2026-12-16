@@ -107,42 +107,106 @@
                     <img class="employee-img" src="./images/jan_olav.jpg" alt="Portrett av Jan Olav Treholt" loading="lazy">
                     <h3 class="employee-name">Jan Olav Treholt</h3>
                     <p class="employee-text">Jan Olav er bosatt i Brandbu og har 32 år erfaring innenfor næringsmiddelbransjen, som alt fra operatør til servicetekniker. </p>
+                    <div class="employee-actions">
+                        <a class="btn btn-primary" href="tel:+4790232164">Ring +47 902 32 164</a>
+                        <a class="btn btn-secondary" href="mailto:jan.olav@prosess-service.no">jan.olav@prosess-service.no</a>
+                    </div>
                 </div>
                 <div class="employee-item">
                     <img class="employee-img" src="./images/anders.jpg" alt="Portrett av Anders Vada" loading="lazy">
                     <h3 class="employee-name">Anders Vada</h3>
                     <p class="employee-text">Anders er bosatt på i Nittedal og er utdannet mattekniker. Han har 25 års erfaring fra næringsmiddelbransjen som operatør, prosessleder, serviceingeniør og ettermarkedssjef.</p>
+                    <div class="employee-actions">
+                        <a class="btn btn-primary" href="tel:+4747658839">Ring +47 476 58 839</a>
+                        <a class="btn btn-secondary" href="mailto:anders@prosess-service.no">anders@prosess-service.no</a>
+                    </div>
                 </div>
             </div>
         </section>
     <section class="contact" id="contact" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Kontakt oss</h2>
-        <p class="contact-intro">Ta kontakt for en uforpliktende prat om service, reservedeler eller kartlegging av anlegget ditt.</p>
-        <div class="contact-grid">
-            <div class="contact-card">
-                <h3>Jan Olav Treholt</h3>
-                <p class="contact-role">Prosess Service AS</p>
-                <div class="contact-actions">
-                    <a class="btn btn-primary" href="tel:+4790232164">Ring +47 902 32 164</a>
-                    <a class="btn btn-secondary" href="mailto:jan.olav@prosess-service.no">jan.olav@prosess-service.no</a>
+        <p class="contact-intro">Send oss en melding, så tar vi kontakt for en uforpliktende prat om service, reservedeler eller kartlegging av anlegget ditt.</p>
+        <!-- Static form: opens the visitor's email app with a prefilled message to Anders. -->
+        <form class="contact-form" id="contact-form" action="mailto:anders@prosess-service.no" method="get" enctype="text/plain">
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="cf-name">Navn</label>
+                    <input id="cf-name" type="text" autocomplete="name" maxlength="100" required>
+                </div>
+                <div class="form-field">
+                    <label for="cf-company">Firma <span class="optional">(valgfritt)</span></label>
+                    <input id="cf-company" type="text" autocomplete="organization" maxlength="100">
                 </div>
             </div>
-            <div class="contact-card">
-                <h3>Anders Vada</h3>
-                <p class="contact-role">Prosess Service AS</p>
-                <div class="contact-actions">
-                    <a class="btn btn-primary" href="tel:+4747658839">Ring +47 476 58 839</a>
-                    <a class="btn btn-secondary" href="mailto:anders@prosess-service.no">anders@prosess-service.no</a>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="cf-email">E-post</label>
+                    <input id="cf-email" type="email" autocomplete="email" maxlength="254" required>
+                </div>
+                <div class="form-field">
+                    <label for="cf-phone">Telefon <span class="optional">(valgfritt)</span></label>
+                    <input id="cf-phone" type="tel" autocomplete="tel" maxlength="30" pattern="[0-9+ ()\-]*" title="Bare tall, mellomrom, + og bindestrek">
                 </div>
             </div>
-        </div>
+            <div class="form-field">
+                <label for="cf-message">Melding</label>
+                <textarea id="cf-message" name="body" rows="6" maxlength="2000" required></textarea>
+            </div>
+            <input type="hidden" name="subject" value="Henvendelse fra prosess-service.no">
+            <button class="btn btn-primary form-submit" type="submit">Send melding</button>
+            <p class="form-note">Når du trykker «Send melding» åpnes e-postprogrammet ditt med meldingen ferdig utfylt, klar til å sendes til Anders Vada.</p>
+        </form>
+        <script>
+            (function () {
+                var form = document.getElementById("contact-form");
+
+                // Remove control characters (keeps tab/newline only when allowed), trim, cap length.
+                function clean(value, max, allowNewlines) {
+                    var out = String(value).replace(/\r\n?/g, "\n");
+                    out = allowNewlines
+                        ? out.replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F\u2028\u2029]/g, "")
+                        : out.replace(/[\u0000-\u001F\u007F-\u009F\u2028\u2029]/g, " ");
+                    out = out.replace(/\u202E|\u202D|\u200B|\uFEFF/g, "");
+                    out = out.trim();
+                    return out.slice(0, max);
+                }
+
+                form.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    var v = function (id, max, nl) { return clean(document.getElementById(id).value, max, nl); };
+                    var name = v("cf-name", 100);
+                    var company = v("cf-company", 100);
+                    var email = v("cf-email", 254);
+                    var phone = v("cf-phone", 30).replace(/[^0-9+ ()\-]/g, "");
+                    var message = v("cf-message", 2000, true);
+
+                    // Basic checks; the browser already validates, this guards against tampering.
+                    if (!name || !message || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) {
+                        form.reportValidity();
+                        return;
+                    }
+
+                    var lines = ["Navn: " + name];
+                    if (company) lines.push("Firma: " + company);
+                    lines.push("E-post: " + email);
+                    if (phone) lines.push("Telefon: " + phone);
+                    lines.push("", message.replace(/\n/g, "\r\n"));
+
+                    // Every user value goes into the body only and is URL-encoded, so it cannot
+                    // add recipients (to/cc/bcc) or other mail headers. Subject and recipient are fixed.
+                    window.location.href = "mailto:anders@prosess-service.no" +
+                        "?subject=" + encodeURIComponent("Henvendelse fra prosess-service.no") +
+                        "&body=" + encodeURIComponent(lines.join("\r\n"));
+                });
+            })();
+        </script>
     </section>
     </main>
     <footer id="footer">
         <div class="footer-container">
             <div class="footer-group">
                 <div class="footer-contact">
-                    <p>Prosess Service AS &middot; Org.nr: 931 166 395</p>
+                    <p>Prosess Service AS &middot; Org.nr: <a class="orgnr-link" href="https://virksomhet.brreg.no/nb/oppslag/enheter/931166395" target="_blank" rel="noopener noreferrer">931 166 395<span class="visually-hidden"> (Brønnøysundregistrene, åpnes i ny fane)</span></a></p>
                 </div>
                 <div class="footer-links">
                     <h2 class="footer-heading">Følg oss på</h2>
@@ -157,8 +221,18 @@
                 </div>
             </div>
             <div class="myscore-link">
-                <a href="https://dinrapport.myscore.no/logo/report/no/931166395" target="_blank" rel="noopener noreferrer">
-                    <img src="https://dinrapport.myscore.no/logo/no/931166395" alt="Kredittvurdering fra MyScore" loading="lazy">
+                <a class="credit-link" href="https://dinrapport.myscore.no/logo/report/no/931166395" target="_blank" rel="noopener noreferrer">
+                    <svg class="credit-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                        <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z" fill="currentColor"/>
+                    </svg>
+                    <span class="credit-text">
+                        <span class="credit-title">Kredittvurdering</span>
+                        <span class="credit-sub">Se rapport hos MyScore</span>
+                    </span>
+                    <svg class="credit-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                        <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="visually-hidden">(åpnes i ny fane)</span>
                 </a>
             </div>
         </div>
