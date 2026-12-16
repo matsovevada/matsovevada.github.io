@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Embergrave</title>
+<meta name="claude:search" content="Embergrave is a small top-down action RPG you play in the browser with keyboard and mouse. You fight packs of monsters, pick up randomly generated loot with magic and rare affixes, level up and spend points on a small passive tree. Dark, simple shapes-and-glow look. Similar in spirit to Path of Exile or Diablo, a tiny ARPG prototype.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="tip" class="hidden"></div>
+<div id="inv" class="panel hidden">
+  <h2>Inventory <small>&nbsp; I or Esc to close</small></h2>
+  <div class="row">
+    <div>
+      <h3>Equipped</h3><div id="eq" class="eq"></div>
+      <h3>Stats</h3><div id="st"></div>
+    </div>
+    <div>
+      <h3>Bag <span id="bagn" class="dim"></span></h3><div id="bag" class="bag"></div>
+      <p class="dim">Click: equip &nbsp;·&nbsp; Right-click: discard</p>
+      <button class="btn" id="reset" style="font-size:12px;padding:4px 10px">Reset save</button>
+    </div>
+  </div>
+</div>
+<div id="pas" class="panel hidden">
+  <h2>Passives <small id="pts"></small></h2>
+  <div class="row" id="tree"></div>
+  <p class="dim">One point per level. Each branch unlocks top to bottom.</p>
+</div>
+<div id="dead" class="panel hidden center"><h1>YOU DIED</h1><button class="btn" id="resp">Rise again</button></div>
+
+<script src="js/game.js"></script>
+</body>
+</html>

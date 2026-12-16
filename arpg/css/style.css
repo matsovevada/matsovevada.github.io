@@ -1,0 +1,32 @@
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0d0b;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#e8e4d8}
+canvas{display:block;position:fixed;inset:0;cursor:crosshair}
+.hidden{display:none!important}
+.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(16,14,12,.96);border:1px solid #5a4a30;border-radius:8px;padding:16px 20px;max-height:92vh;overflow:auto;box-shadow:0 10px 60px #000c;max-width:96vw}
+.panel h2{margin:0 0 10px;font-size:18px;color:#e8c878;letter-spacing:.04em}
+.panel h2 small,.dim{font-weight:400;font-size:12px;color:#8a8472}
+.panel h3{margin:12px 0 6px;font-size:13px;color:#b8a878;text-transform:uppercase;letter-spacing:.08em}
+.row{display:flex;gap:28px;flex-wrap:wrap}
+.eq{display:grid;grid-template-columns:repeat(2,56px);gap:6px}
+.bag{display:grid;grid-template-columns:repeat(6,52px);gap:5px}
+.cell{width:100%;aspect-ratio:1;background:#1c1914;border:2px solid #3a342a;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:24px;position:relative;cursor:pointer;user-select:none}
+.cell:hover{background:#262219}
+.cell i{position:absolute;right:3px;bottom:1px;font-size:10px;color:#8a8472;font-style:normal}
+.ghost{color:#3a342a}
+#st{font-size:13px;line-height:1.6;min-width:210px}
+#st b{color:#e8c878;font-weight:600}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#14110d;border:1px solid #6a5a3a;border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.5;width:240px}
+#tip .aff{color:#8fb4ff}
+#tip hr{border:0;border-top:1px solid #3a342a;margin:6px 0}
+.col{width:200px}
+.node{display:block;width:100%;text-align:left;margin:0 0 8px;padding:8px 10px;border-radius:6px;border:1px solid #3a342a;background:#1a1712;color:#8a8472;font:inherit;font-size:12px;cursor:default;position:relative}
+.node b{display:block;font-size:13px;color:#a09880}
+.node.open{border-color:#c8a050;color:#e8e4d8;cursor:pointer;box-shadow:0 0 12px #c8a05055}
+.node.open b{color:#ffd878}
+.node.got{border-color:#6fa06f;background:#1d281d;color:#cfe8cf}
+.node.got b{color:#9fe09f}
+button.btn{font:inherit;background:#3a2c14;color:#ffd878;border:1px solid #8a6a30;border-radius:6px;padding:8px 16px;cursor:pointer}
+button.btn:hover{background:#4a3818}
+.center{text-align:center}
+.center h1{margin:0 0 12px;color:#c04040;font-size:36px;letter-spacing:.1em}
